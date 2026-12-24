@@ -5,30 +5,336 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>FitLife</title>
     <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .hero {
+            min-height: 380px;
+            background: linear-gradient(rgba(7, 61, 49, 0.72), rgba(7, 61, 49, 0.72)),
+                        url("assets/images/banner.jpg") center/cover no-repeat;
+        }
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+        .price {
+            color: #08792e;
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+        .btn-success {
+            background-color: #08792e;
+            border-color: #08792e;
+        }
+        .btn-success:hover {
+            background-color: #073d31;
+            border-color: #073d31;
+        }
+        .footer {
+            background-color: #073d31;
+        }
+    </style>
 </head>
 <body>
-    <header id="home">
-        <!-- TODO: Logo, navigation và số lượng trong giỏ -->
+    <header id="home" class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <img src="assets/images/logo.png" alt="FitLife" height="40">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#catalog">Gói tập</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Liên hệ</a></li>
+                </ul>
+                <a href="#cart" class="btn btn-outline-success btn-sm">
+                    Giỏ hàng <span id="cartCount" class="badge bg-success">0</span>
+                </a>
+            </div>
+        </div>
     </header>
+
     <main>
-        <section id="hero">
-            <!-- TODO: Banner, tiêu đề, mô tả, nút liên kết -->
+        <section id="hero" class="hero text-white py-5 d-flex align-items-center">
+            <div class="container py-4">
+                <h1 class="fw-bold">Nâng cao sức khỏe, sống năng động hơn</h1>
+                <p class="lead">Gym · Yoga · PT cá nhân.</p>
+                <a href="#catalog" class="btn btn-success">Xem gói tập</a>
+            </div>
         </section>
-        <section id="catalog">
-            <!-- TODO: 3 cards theo mockup.png -->
+
+        <section id="catalog" class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-4">Gói tập</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <img src="assets/images/item-01.jpg" class="card-img-top" alt="Gói Gym Cơ bản"><div class="card-body d-flex flex-column">
+                                <h3 class="h5 card-title">Gói Gym Cơ bản</h3>
+                                <p class="card-text text-muted">Tập luyện tại phòng gym hiện đại.</p>
+                                <p class="price mt-auto">699.000 đ</p>
+                                <button type="button" class="btn btn-success w-100 add-btn" data-id="gym" data-name="Gói Gym Cơ bản" data-price="699000">Thêm vào giỏ</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <img src="assets/images/item-02.jpg" class="card-img-top" alt="Gói Yoga Thư giãn">
+                            <div class="card-body d-flex flex-column">
+                                <h3 class="h5 card-title">Gói Yoga Thư giãn</h3>
+                                <p class="card-text text-muted">Cân bằng cơ thể và giảm căng thẳng.</p>
+                                <p class="price mt-auto">799.000 đ</p>
+                                <button type="button" class="btn btn-success w-100 add-btn" data-id="yoga" data-name="Gói Yoga Thư giãn" data-price="799000">Thêm vào giỏ</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <img src="assets/images/item-03.jpg" class="card-img-top" alt="Gói PT Cá nhân">
+                            <div class="card-body d-flex flex-column">
+                                <h3 class="h5 card-title">Gói PT Cá nhân</h3>
+                                <p class="card-text text-muted">Huấn luyện 1:1 theo mục tiêu riêng.</p>
+                                <p class="price mt-auto">1.990.000 đ</p>
+                                <button type="button" class="btn btn-success w-100 add-btn" data-id="pt" data-name="Gói PT Cá nhân" data-price="1990000">Thêm vào giỏ</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
-        <section id="cart">
-            <!-- TODO: Bảng giỏ hàng, tổng tiền và nút thao tác -->
-        </section>
-        <section id="checkout">
-            <!-- TODO: Form thông tin khách hàng -->
+
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="row g-4">
+                    <div id="cart" class="col-lg-7">
+                        <div class="bg-white p-4 border rounded">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h2 class="h5 m-0">Giỏ hàng</h2>
+                                <button type="button" id="clearCartBtn" class="btn btn-outline-danger btn-sm">Xóa giỏ hàng</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table align-middle">
+                                    <thead><tr>
+                                            <th>Gói</th>
+                                            <th>Đơn giá</th>
+                                            <th>Số tháng</th>
+                                            <th>Thành tiền</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="cartRows"></tbody>
+                                </table>
+                            </div>
+                            <div class="text-end fw-bold fs-5">
+                                Tổng tiền: <span id="cartTotal" class="text-success">0 đ</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="checkout" class="col-lg-5">
+                        <div class="bg-white p-4 border rounded">
+                            <h2 class="h5 mb-3">Thông tin đăng ký</h2>
+                            <form id="checkoutForm">
+                                <div class="mb-3">
+                                    <label for="fullName" class="form-label">Họ và tên</label>
+                                    <input type="text" id="fullName" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" id="email" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Số điện thoại</label>
+                                    <input type="tel" id="phone" class="form-control" required>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100">Đăng ký</button>
+                                <div id="checkoutAlert" class="mt-3"></div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
     </main>
-    <footer id="contact">
-        <!-- TODO: Thương hiệu, liên hệ, CSE122 -->
+
+    <footer id="contact" class="footer text-white py-4">
+        <div class="container d-flex flex-column flex-md-row justify-content-between">
+            <div>FitLife · lienhe@fitlife.vn</div>
+            <div>CSE122 – Đại học Thủy Lợi</div>
+        </div>
     </footer>
+
     <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-    <script src="js/app.js"></script>
+    <script>
+        (function () {
+            const DEFAULT_CART = [
+                { id: 'gym', name: 'Gói Gym Cơ bản', price: 699000, months: 1 },
+                { id: 'yoga', name: 'Gói Yoga Thư giãn', price: 799000, months: 2 }
+            ];
+
+            let cart = DEFAULT_CART.map(function (item) {
+                return Object.assign({}, item);
+            });const catalogSection = document.getElementById('catalog');
+            const cartRows = document.getElementById('cartRows');
+            const cartTotal = document.getElementById('cartTotal');
+            const cartCount = document.getElementById('cartCount');
+            const clearCartBtn = document.getElementById('clearCartBtn');
+            const checkoutForm = document.getElementById('checkoutForm');
+            const checkoutAlert = document.getElementById('checkoutAlert');
+
+            function formatVnd(amount) {
+                return amount.toLocaleString('vi-VN') + ' đ';
+            }
+
+            function renderCart() {
+                cartRows.innerHTML = '';
+                let total = 0;
+                let totalMonths = 0;
+
+                if (cart.length === 0) {
+                    cartRows.innerHTML = '<tr><td colspan="5" class="text-center text-muted">Giỏ hàng trống</td></tr>';
+                } else {
+                    cart.forEach(function (item) {
+                        const subtotal = item.price * item.months;
+                        total += subtotal;
+                        totalMonths += item.months;
+
+                        const tr = document.createElement('tr');
+
+                        const tdName = document.createElement('td');
+                        tdName.textContent = item.name;
+
+                        const tdPrice = document.createElement('td');
+                        tdPrice.textContent = formatVnd(item.price);
+
+                        const tdMonths = document.createElement('td');
+                        const decBtn = document.createElement('button');
+                        decBtn.type = 'button';
+                        decBtn.className = 'btn btn-outline-secondary btn-sm';
+                        decBtn.textContent = '-';
+                        decBtn.addEventListener('click', function () {
+                            updateMonths(item.id, -1);
+                        });
+
+                        const spanMonths = document.createElement('span');
+                        spanMonths.className = 'mx-2';
+                        spanMonths.textContent = item.months;
+
+                        const incBtn = document.createElement('button');
+                        incBtn.type = 'button';
+                        incBtn.className = 'btn btn-outline-secondary btn-sm';
+                        incBtn.textContent = '+';
+                        incBtn.addEventListener('click', function () {
+                            updateMonths(item.id, 1);
+                        });
+
+                        tdMonths.append(decBtn, spanMonths, incBtn);
+
+                        const tdSubtotal = document.createElement('td');
+                        tdSubtotal.textContent = formatVnd(subtotal);
+
+                        const tdRemove = document.createElement('td');
+                        const removeBtn = document.createElement('button');
+                        removeBtn.type = 'button';removeBtn.className = 'btn btn-link text-danger text-decoration-none p-0';
+                        removeBtn.textContent = 'Xóa';
+                        removeBtn.addEventListener('click', function () {
+                            removeItem(item.id);
+                        });
+                        tdRemove.appendChild(removeBtn);
+
+                        tr.append(tdName, tdPrice, tdMonths, tdSubtotal, tdRemove);
+                        cartRows.appendChild(tr);
+                    });
+                }
+
+                cartTotal.textContent = formatVnd(total);
+                cartCount.textContent = totalMonths;
+            }
+
+            function addPackage(pkg) {
+                const found = cart.find(function (item) {
+                    return item.id === pkg.id;
+                });
+                if (found) {
+                    found.months += 1;
+                } else {
+                    cart.push({ id: pkg.id, name: pkg.name, price: pkg.price, months: 1 });
+                }
+                renderCart();
+            }
+
+            function updateMonths(id, delta) {
+                const item = cart.find(function (entry) {
+                    return entry.id === id;
+                });
+                if (!item) return;
+
+                item.months += delta;
+                if (item.months <= 0) {
+                    cart = cart.filter(function (entry) {
+                        return entry.id !== id;
+                    });
+                }
+                renderCart();
+            }
+
+            function removeItem(id) {
+                cart = cart.filter(function (item) {
+                    return item.id !== id;
+                });
+                renderCart();
+            }
+
+            catalogSection.addEventListener('click', function (event) {
+                const btn = event.target.closest('.add-btn');
+                if (!btn) return;
+                addPackage({
+                    id: btn.dataset.id,
+                    name: btn.dataset.name,
+                    price: Number(btn.dataset.price)
+                });
+            });
+
+            clearCartBtn.addEventListener('click', function () {
+                cart = [];
+                renderCart();
+            });
+
+            checkoutForm.addEventListener('submit', function (event) {
+                event.preventDefault();
+                checkoutAlert.innerHTML = '';
+
+                if (cart.length === 0) {
+                    const div = document.createElement('div');
+                    div.className = 'alert alert-warning mb-0';
+                    div.textContent = 'Vui lòng chọn ít nhất một gói tập trước khi đăng ký.';
+                    checkoutAlert.appendChild(div);
+                    return;
+                }
+
+                const name = document.getElementById('fullName').value.trim();
+                const phone = document.getElementById('phone').value.trim();if (!/^[0-9+\-\s]{9,15}$/.test(phone)) {
+                    const div = document.createElement('div');
+                    div.className = 'alert alert-danger mb-0';
+                    div.textContent = 'Số điện thoại không hợp lệ.';
+                    checkoutAlert.appendChild(div);
+                    return;
+                }
+
+                const summaryTotal = cartTotal.textContent;
+                const div = document.createElement('div');
+                div.className = 'alert alert-success mb-0';
+                div.textContent = 'Đã ghi nhận đăng ký cho ' + name + ' (Tổng: ' + summaryTotal + ').';
+                checkoutAlert.appendChild(div);
+
+                cart = [];
+                renderCart();
+                checkoutForm.reset();
+            });
+
+            renderCart();
+        })();
+    </script>
 </body>
 </html>
